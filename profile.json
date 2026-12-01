@@ -1,5 +1,9 @@
 {
   "handle": "AxD99999",
   "tagline": "Full-stack web, backend, and data systems",
-  "stack": ["C# / .NET", "TypeScript", "React / Next.js", "Node.js", "SQL", "Docker"]
+  "stack": ["C# / .NET", "TypeScript", "React / Next.js", "Node.js", "SQL", "Docker"],
+  "recent": {
+    "count": 6,
+    "exclude": []
+  }
 }

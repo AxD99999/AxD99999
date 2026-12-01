@@ -7,6 +7,7 @@ on:
       - "profile.json"
       - "README.md"
       - "scripts/build_banner.py"
+      - "scripts/readme_blocks.py"
       - "assets/banner-*.svg"
       - ".github/workflows/update-profile.yml"
   push:
@@ -16,6 +17,7 @@ on:
       - "profile.json"
       - "README.md"
       - "scripts/build_banner.py"
+      - "scripts/readme_blocks.py"
       - "assets/banner-*.svg"
       - ".github/workflows/update-profile.yml"
 
@@ -56,4 +58,5 @@ jobs:
           git add assets/banner-dark.svg assets/banner-light.svg README.md
           git diff --cached --quiet && echo "No changes to commit" && exit 0
           git commit -m "chore: rebuild profile banner"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

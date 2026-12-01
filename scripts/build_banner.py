@@ -18,6 +18,8 @@ import sys
 from html import escape
 from pathlib import Path
 
+from readme_blocks import replace_block
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 PROFILE = ROOT / "profile.json"
@@ -205,21 +207,16 @@ def build_banner_svg(theme_name: str, profile: dict) -> str:
 def readme_banner_block(profile: dict) -> str:
     alt = escape(alt_text(profile), quote=True)
     return (
-        f"{README_START}\n"
         "<picture>\n"
         '  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />\n'
         f'  <img alt="{alt}" src="assets/banner-light.svg" width="100%" />\n'
-        "</picture>\n"
-        f"{README_END}"
+        "</picture>"
     )
 
 
 def render_readme(profile: dict) -> str:
     text = README.read_text(encoding="utf-8")
-    start, end = text.find(README_START), text.find(README_END)
-    if start == -1 or end == -1 or end < start:
-        sys.exit(f"README.md: banner markers not found ({README_START!r} … {README_END!r})")
-    return text[:start] + readme_banner_block(profile) + text[end + len(README_END):]
+    return replace_block(text, README_START, README_END, readme_banner_block(profile), label="banner")
 
 
 def outputs(profile: dict) -> dict[Path, str]:
