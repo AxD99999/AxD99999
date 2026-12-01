@@ -2,36 +2,58 @@ name: Build Profile Banner
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "profile.json"
+      - "README.md"
+      - "scripts/build_banner.py"
+      - "assets/banner-*.svg"
+      - ".github/workflows/update-profile.yml"
   push:
     branches:
       - main
     paths:
+      - "profile.json"
+      - "README.md"
       - "scripts/build_banner.py"
+      - "assets/banner-*.svg"
       - ".github/workflows/update-profile.yml"
 
-permissions:
-  contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  # On pull requests: fail if the committed banner/README are out of date,
+  # so the PR author regenerates them before merging.
+  check:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Verify generated files are up to date
+        run: python3 scripts/build_banner.py --check
 
-      - name: Generate profile banner SVGs
+  # On main (or manual runs): regenerate and commit anything that drifted.
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate profile banner SVGs and README block
         run: python3 scripts/build_banner.py
 
-      - name: Commit updated banner assets
+      - name: Commit updated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner-dark.svg assets/banner-light.svg
+          git add assets/banner-dark.svg assets/banner-light.svg README.md
           git diff --cached --quiet && echo "No changes to commit" && exit 0
           git commit -m "chore: rebuild profile banner"
           git push
