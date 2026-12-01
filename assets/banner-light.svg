@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="168" viewBox="0 0 860 168" role="img" aria-labelledby="bt">
+  <title id="bt">@AxD99999 — Full-stack web, backend, and data systems</title>
+  <style>
+    .handle { font-family: 'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif; font-size: 14.5px; font-weight: 400; fill: #57606a; }
+    .meta { font-family: 'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace; font-size: 11.5px; font-weight: 500; fill: #6e7781; white-space: pre; }
+  </style>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="fadeGrad" x1="480" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="gridFade">
+      <rect x="480" y="0" width="380" height="168" fill="url(#fadeGrad)"/>
+    </mask>
+    <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#e6ebf1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="858" height="166" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="858" height="166" rx="10" fill="url(#bgGrad)"/>
+
+    <!-- Subtle right-hand dot matrix -->
+    <rect x="480" y="1" width="379" height="166" fill="url(#dotGrid)" mask="url(#gridFade)"/>
+
+    <!-- Architectural 3-node topology motif -->
+    <g fill="none">
+      <path d="M 682,53 L 702,53 L 702,74 L 722,74" stroke="#afb8c1" stroke-width="1"/>
+      <path d="M 682,115 L 702,115 L 702,94 L 722,94" stroke="#afb8c1" stroke-width="1"/>
+    </g>
+
+    <!-- Top-left node -->
+    <rect x="590" y="34" width="92" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <line x1="590" y1="46" x2="682" y2="46" stroke="#eaeef2" stroke-width="1"/>
+    <rect x="599" y="53" width="36" height="3" rx="1.5" fill="#afb8c1"/>
+    <rect x="599" y="60" width="54" height="3" rx="1.5" fill="#d0d7de"/>
+
+    <!-- Bottom-left node -->
+    <rect x="590" y="96" width="92" height="38" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <line x1="590" y1="108" x2="682" y2="108" stroke="#eaeef2" stroke-width="1"/>
+    <rect x="599" y="115" width="44" height="3" rx="1.5" fill="#afb8c1"/>
+    <rect x="599" y="122" width="60" height="3" rx="1.5" fill="#d0d7de"/>
+
+    <!-- Right core node -->
+    <rect x="722" y="54" width="96" height="60" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <line x1="722" y1="72" x2="818" y2="72" stroke="#eaeef2" stroke-width="1"/>
+    <circle cx="733" cy="63" r="2.5" fill="#1a7f37"/>
+    <rect x="741" y="61.5" width="34" height="3" rx="1.5" fill="#d0d7de"/>
+    <rect x="731" y="81" width="52" height="3" rx="1.5" fill="#afb8c1"/>
+    <rect x="731" y="90" width="68" height="3" rx="1.5" fill="#d0d7de"/>
+    <rect x="731" y="99" width="42" height="3" rx="1.5" fill="#d0d7de"/>
+
+    <!-- Junction dots -->
+    <circle cx="682" cy="53" r="2" fill="#8c959f"/>
+    <circle cx="682" cy="115" r="2" fill="#8c959f"/>
+    <circle cx="722" cy="74" r="2" fill="#8c959f"/>
+    <circle cx="722" cy="94" r="2" fill="#8c959f"/>
+
+    <!-- Left typography -->
+    <text x="40" y="66" class="handle"><tspan fill="#8c959f">@</tspan><tspan fill="#1f2328">AxD99999</tspan></text>
+    <text x="40" y="96" class="sub">Full-stack web, backend, and data systems</text>
+    <circle cx="44" cy="124" r="3" fill="#1a7f37"/>
+    <text x="56" y="128" class="meta">C# / .NET · TypeScript · React / Next.js · Node.js · SQL · Docker</text>
+  </g>
+  <rect x="1" y="1" width="858" height="166" rx="10" fill="none" stroke="#d0d7de" stroke-width="1"/>
+</svg>
