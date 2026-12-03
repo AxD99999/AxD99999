@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from html import escape
@@ -213,24 +214,27 @@ def build_banner_svg(theme_name: str, profile: dict) -> str:
 """
 
 
-def readme_banner_block(profile: dict) -> str:
+def readme_banner_block(profile: dict, svgs: dict[str, str]) -> str:
     alt = escape(alt_text(profile), quote=True)
+    dark_v = hashlib.sha256(svgs["dark"].encode("utf-8")).hexdigest()[:8]
+    light_v = hashlib.sha256(svgs["light"].encode("utf-8")).hexdigest()[:8]
     return (
         "<picture>\n"
-        '  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />\n'
-        f'  <img alt="{alt}" src="assets/banner-light.svg" width="100%" />\n'
+        f'  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v={dark_v}" />\n'
+        f'  <img alt="{alt}" src="assets/banner-light.svg?v={light_v}" width="100%" />\n'
         "</picture>"
     )
 
 
-def render_readme(profile: dict) -> str:
+def render_readme(profile: dict, svgs: dict[str, str]) -> str:
     text = README.read_text(encoding="utf-8")
-    return replace_block(text, README_START, README_END, readme_banner_block(profile), label="banner")
+    return replace_block(text, README_START, README_END, readme_banner_block(profile, svgs), label="banner")
 
 
 def outputs(profile: dict) -> dict[Path, str]:
-    files = {ASSETS / f"banner-{name}.svg": build_banner_svg(name, profile) for name in THEMES}
-    files[README] = render_readme(profile)
+    svgs = {name: build_banner_svg(name, profile) for name in THEMES}
+    files = {ASSETS / f"banner-{name}.svg": svg for name, svg in svgs.items()}
+    files[README] = render_readme(profile, svgs)
     return files
 
 
