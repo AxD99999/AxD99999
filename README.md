@@ -5,6 +5,12 @@
 </picture>
 <!-- banner:end -->
 
+### Engineering Focus
+
+- **Backend & Data** — Clean Architecture REST APIs in ASP.NET Core (`C#`, EF Core, Dapper) and Node.js / Express, relational schema design, repeatable ETL migrations (`SQL Server`, `PostgreSQL`, `MySQL`), and query, index & stored-procedure optimisation.
+- **Frontend** — Responsive, accessible interfaces and reusable component libraries in React, Next.js, and TypeScript (`Tailwind CSS`, `Material UI`), interactive GIS/data dashboards (`MapLibre GL`), and rendering, bundle & SEO optimisation.
+- **Security & Operations** — Revocable server-side session and JWT authentication, role-based access control (RBAC) with audit logging, read-only resource-capped Docker Compose deployments on Linux (`nginx`, `IIS`, `Apache`), GitHub Actions CI/CD, and verified off-site database backups.
+
 ### Technical Stack
 
 | Layer | Technologies |
