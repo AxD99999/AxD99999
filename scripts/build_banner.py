@@ -31,7 +31,7 @@ README_END = "<!-- banner:end -->"
 # Banner geometry. Text on the left must end before the diagram on the right.
 WIDTH, HEIGHT = 860, 168
 TEXT_X = 40
-TEXT_LIMIT_X = 570  # diagram nodes start at x=590; keep a 20px gap
+TEXT_LIMIT_X = 564  # diagram nodes start at x=582; keep an 18px gap
 
 HANDLE_SIZE = 28
 SUB_SIZE = 17
@@ -60,8 +60,8 @@ THEMES = {
         "node_fill": "#161b22",
         "node_stroke": "#30363d",
         "node_rule": "#21262d",
-        "bar_hi": "#484f58",
-        "bar_lo": "#30363d",
+        "node_tag": "#8b949e",
+        "node_fg": "#c9d1d9",
         "connector": "#30363d",
         "dot": "#484f58",
         "fg": "#e6edf3",
@@ -69,6 +69,7 @@ THEMES = {
         "sub": "#8b949e",
         "meta": "#6e7681",
         "accent": "#3fb950",
+        "pulse_op": "0.78",
     },
     "light": {
         "bg_start": "#ffffff",
@@ -78,8 +79,8 @@ THEMES = {
         "node_fill": "#ffffff",
         "node_stroke": "#d0d7de",
         "node_rule": "#eaeef2",
-        "bar_hi": "#afb8c1",
-        "bar_lo": "#d0d7de",
+        "node_tag": "#656d76",
+        "node_fg": "#24292f",
         "connector": "#afb8c1",
         "dot": "#8c959f",
         "fg": "#1f2328",
@@ -87,6 +88,7 @@ THEMES = {
         "sub": "#57606a",
         "meta": "#6e7781",
         "accent": "#1a7f37",
+        "pulse_op": "0.70",
     },
 }
 
@@ -134,6 +136,12 @@ def build_banner_svg(theme_name: str, profile: dict) -> str:
     .handle {{ font-family: {MONO_FONT}; font-size: {HANDLE_SIZE}px; font-weight: 700; letter-spacing: -0.02em; }}
     .sub {{ font-family: {SANS_FONT}; font-size: {SUB_SIZE}px; font-weight: 400; fill: {t['sub']}; }}
     .meta {{ font-family: {MONO_FONT}; font-size: {META_SIZE}px; font-weight: 500; fill: {t['meta']}; white-space: pre; }}
+    .ntag {{ font-family: {MONO_FONT}; font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; fill: {t['node_tag']}; }}
+    .nval {{ font-family: {MONO_FONT}; font-size: 10px; font-weight: 500; fill: {t['node_fg']}; }}
+    .nsub {{ font-family: {MONO_FONT}; font-size: 9.5px; font-weight: 400; fill: {t['sub']}; }}
+    .flow {{ stroke: {t['accent']}; stroke-width: 1.35; stroke-linecap: round; stroke-dasharray: 18 120; opacity: {t['pulse_op']}; animation: pulseFlow 4.8s ease-in-out infinite; }}
+    .flow2 {{ animation-delay: 2.4s; }}
+    @keyframes pulseFlow {{ from {{ stroke-dashoffset: 18; }} to {{ stroke-dashoffset: -120; }} }}
   </style>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -160,38 +168,39 @@ def build_banner_svg(theme_name: str, profile: dict) -> str:
     <!-- Subtle right-hand dot matrix -->
     <rect x="480" y="1" width="379" height="{h - 2}" fill="url(#dotGrid)" mask="url(#gridFade)"/>
 
-    <!-- Architectural 3-node topology motif -->
+    <!-- Architectural 3-node topology motif with subtle data-flow pulses -->
     <g fill="none">
-      <path d="M 682,53 L 702,53 L 702,74 L 722,74" stroke="{t['connector']}" stroke-width="1"/>
-      <path d="M 682,115 L 702,115 L 702,94 L 722,94" stroke="{t['connector']}" stroke-width="1"/>
+      <path d="M 692,51 L 705,51 L 705,74 L 718,74" stroke="{t['connector']}" stroke-width="1"/>
+      <path d="M 692,117 L 705,117 L 705,94 L 718,94" stroke="{t['connector']}" stroke-width="1"/>
+      <path class="flow" pathLength="100" d="M 692,51 L 705,51 L 705,74 L 718,74"/>
+      <path class="flow flow2" pathLength="100" d="M 692,117 L 705,117 L 705,94 L 718,94"/>
     </g>
 
-    <!-- Top-left node -->
-    <rect x="590" y="34" width="92" height="38" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
-    <line x1="590" y1="46" x2="682" y2="46" stroke="{t['node_rule']}" stroke-width="1"/>
-    <rect x="599" y="53" width="36" height="3" rx="1.5" fill="{t['bar_hi']}"/>
-    <rect x="599" y="60" width="54" height="3" rx="1.5" fill="{t['bar_lo']}"/>
+    <!-- Top-left node (WEB) -->
+    <rect x="582" y="28" width="110" height="46" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
+    <line x1="582" y1="43" x2="692" y2="43" stroke="{t['node_rule']}" stroke-width="1"/>
+    <text x="591" y="38.5" class="ntag">WEB</text>
+    <text x="591" y="61.5" class="nval">React · Next.js</text>
 
-    <!-- Bottom-left node -->
-    <rect x="590" y="96" width="92" height="38" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
-    <line x1="590" y1="108" x2="682" y2="108" stroke="{t['node_rule']}" stroke-width="1"/>
-    <rect x="599" y="115" width="44" height="3" rx="1.5" fill="{t['bar_hi']}"/>
-    <rect x="599" y="122" width="60" height="3" rx="1.5" fill="{t['bar_lo']}"/>
+    <!-- Bottom-left node (API) -->
+    <rect x="582" y="94" width="110" height="46" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
+    <line x1="582" y1="109" x2="692" y2="109" stroke="{t['node_rule']}" stroke-width="1"/>
+    <text x="591" y="104.5" class="ntag">API</text>
+    <text x="591" y="127.5" class="nval">.NET · Node.js</text>
 
-    <!-- Right core node -->
-    <rect x="722" y="54" width="96" height="60" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
-    <line x1="722" y1="72" x2="818" y2="72" stroke="{t['node_rule']}" stroke-width="1"/>
-    <circle cx="733" cy="63" r="2.5" fill="{t['accent']}"/>
-    <rect x="741" y="61.5" width="34" height="3" rx="1.5" fill="{t['bar_lo']}"/>
-    <rect x="731" y="81" width="52" height="3" rx="1.5" fill="{t['bar_hi']}"/>
-    <rect x="731" y="90" width="68" height="3" rx="1.5" fill="{t['bar_lo']}"/>
-    <rect x="731" y="99" width="42" height="3" rx="1.5" fill="{t['bar_lo']}"/>
+    <!-- Right core node (DATA · OPS) -->
+    <rect x="718" y="46" width="114" height="76" rx="6" fill="{t['node_fill']}" stroke="{t['node_stroke']}" stroke-width="1"/>
+    <line x1="718" y1="63" x2="832" y2="63" stroke="{t['node_rule']}" stroke-width="1"/>
+    <circle cx="728" cy="54.5" r="2.5" fill="{t['accent']}"/>
+    <text x="735" y="57.5" class="ntag">DATA · OPS</text>
+    <text x="728" y="84" class="nval">SQL · Postgres</text>
+    <text x="728" y="104" class="nsub">Docker · Linux</text>
 
     <!-- Junction dots -->
-    <circle cx="682" cy="53" r="2" fill="{t['dot']}"/>
-    <circle cx="682" cy="115" r="2" fill="{t['dot']}"/>
-    <circle cx="722" cy="74" r="2" fill="{t['dot']}"/>
-    <circle cx="722" cy="94" r="2" fill="{t['dot']}"/>
+    <circle cx="692" cy="51" r="2" fill="{t['dot']}"/>
+    <circle cx="692" cy="117" r="2" fill="{t['dot']}"/>
+    <circle cx="718" cy="74" r="2" fill="{t['dot']}"/>
+    <circle cx="718" cy="94" r="2" fill="{t['dot']}"/>
 
     <!-- Left typography -->
     <text x="{TEXT_X}" y="66" class="handle"><tspan fill="{t['at']}">@</tspan><tspan fill="{t['fg']}">{handle}</tspan></text>
